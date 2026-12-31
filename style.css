@@ -1,0 +1,363 @@
+/* =====================================================
+   RESET Y VARIABLES GLOBALES
+   ===================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+    --primary-color: #176b3a;
+    --primary-hover: #12522c;
+    --bg-light: #f4f6f4;
+    --user-msg-bg: #e2f2e6;
+    --bot-msg-bg: #ffffff;
+    --text-color: #2c3e50;
+    --border-color: #e0e0e0;
+    --sidebar-width: 260px;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-color);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* =====================================================
+   ESTRUCTURA PRINCIPAL (LAYOUT)
+   ===================================================== */
+.contenedor-principal {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Barra lateral */
+.barra-lateral {
+    width: var(--sidebar-width);
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.barra-superior {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-imagen img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.logo-texto h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.logo-texto p {
+    font-size: 0.75rem;
+    opacity: 0.85;
+}
+
+.boton-nuevo-chat {
+    background-color: #ffffff;
+    color: var(--primary-color);
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+}
+
+.boton-nuevo-chat:hover {
+    background-color: #e8f5e9;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.opcion-menu {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.opcion-menu:hover,
+.opcion-menu.activo {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Contenido Principal */
+.contenido-principal {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #f8faf8;
+    overflow: hidden;
+}
+
+.encabezado {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.boton-menu {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.logo-movil {
+    display: none;
+}
+
+.logo-movil img {
+    width: 32px;
+    height: 32px;
+}
+
+.encabezado-texto h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.encabezado-texto p {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Area de Mensajes */
+.contenedor-chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.lista-mensajes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.fila-mensaje {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.fila-mensaje.bot {
+    justify-content: flex-start;
+}
+
+.fila-mensaje.user {
+    justify-content: flex-end;
+    flex-direction: row;
+}
+.fila-mensaje.user .mensaje{
+margin-left: auto;
+text-align: right;
+}
+.fila-mensaje.user .nombre-usuario{
+    text-align: right;
+}
+
+.avatar img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.mensaje {
+    padding: 14px 18px;
+    border-radius: 12px;
+    max-width: 75%;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.mensaje-bot {
+    background-color: var(--bot-msg-bg);
+    border: 1px solid var(--border-color);
+    border-top-left-radius: 2px;
+}
+
+.mensaje-usuario {
+    background-color: var(--user-msg-bg);
+    border-top-right-radius: 2px;
+}
+
+.nombre-bot,
+.nombre-usuario {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #555;
+}
+
+.fila-mensaje.user .nombre-usuario {
+    text-align: right;
+}
+
+/* Pie de Chat y Entrada */
+.pie-chat {
+    padding: 16px 24px;
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-color);
+}
+
+.area-entrada {
+    max-width: 850px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sugerencias-rapidas {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.chip {
+    background-color: #f0f4f1;
+    border: 1px solid #d0e2d4;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+.chip:hover {
+    background-color: var(--user-msg-bg);
+}
+
+.entrada-mensaje {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+textarea#messageInput {
+    flex: 1;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.95rem;
+    resize: none;
+    max-height: 100px;
+    outline: none;
+}
+
+textarea#messageInput:focus {
+    border-color: var(--primary-color);
+}
+
+button#sendButton {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    height: 44px;
+    transition: background-color 0.2s;
+}
+
+button#sendButton:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+button#sendButton:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.aviso {
+    font-size: 0.75rem;
+    color: #777;
+    text-align: center;
+}
+
+/* =====================================================
+   RESPONSIVO (MÓVILES)
+   ===================================================== */
+@media (max-width: 768px) {
+    .boton-menu,
+    .logo-movil {
+        display: block;
+    }
+
+    .barra-lateral {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        bottom: 0;
+        z-index: 1000;
+    }
+
+    .barra-lateral.barra-abierta {
+        transform: translateX(260px);
+    }
+}

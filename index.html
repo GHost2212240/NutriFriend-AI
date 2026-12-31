@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#176b3a">
+    <title>NutriFriend. Tu super asistente nutricional</title>
+    <link rel="icon" href="assets/nutrifriend-logo.png">
+    <link rel="stylesheet" href="style.css">
+    <!-- Librería para formatear respuestas de la IA en Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+
+    <div class="contenedor-principal">
+
+        <!-- Barra lateral -->
+        <aside class="barra-lateral" id="sidebar">
+            <div class="barra-superior">
+                <div class="logo">
+                    <div class="logo-imagen">
+                        <img src="assets/nutrifriend-logo.png" alt="Logo de NutriFriend">
+                    </div>
+                    <div class="logo-texto">
+                        <h1>NutriFriend</h1>
+                        <p>Tu asistente nutricional</p>
+                    </div>
+                </div>
+
+                <!-- Botón para un nuevo chat -->
+                <button class="boton-nuevo-chat" id="newChatButton" type="button">
+                    <span class="icono-mas">＋</span>
+                    Nuevo chat
+                </button>
+
+                <!-- Menú de navegación -->
+                <nav class="menu">
+                    <button class="opcion-menu activo" type="button">
+                        <span class="icono-menu">⌂</span>
+                        <span>Chat</span>
+                    </button>
+
+                    <button class="opcion-menu" type="button">
+                        <span class="icono-menu">ⓘ</span>
+                        <span>Acerca de</span>
+                    </button>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Contenido principal -->
+        <section class="contenido-principal">
+            <header class="encabezado">
+                <button class="boton-menu" id="menuButton" type="button" aria-label="Abrir menú">
+                    ☰
+                </button>
+
+                <div class="logo-movil">
+                    <img src="assets/nutrifriend-logo.png" alt="Logo de NutriFriend">
+                </div>
+
+                <div class="encabezado-texto">
+                    <h2>NutriFriend AI</h2>
+                    <p>Orientación alimenticia personalizada</p>
+                </div>
+            </header>
+
+            <main class="contenedor-chat" id="chatMessages" aria-live="polite">
+                <div class="lista-mensajes" id="messagesList">
+                    <!-- Mensaje inicial del Bot -->
+                    <article class="fila-mensaje bot">
+                        <div class="avatar">
+                            <img src="assets/nutrifriend-logo.png" alt="NutriFriend">
+                        </div>
+
+                        <div class="mensaje mensaje-bot">
+                            <div class="nombre-bot">NutriFriend</div>
+                            <p>¡Hola! Soy tu asistente de nutrición NutriFriend. ¿En qué puedo ayudarte hoy?</p>
+                        </div>
+                    </article>
+                </div>
+            </main>
+
+            <footer class="pie-chat">
+                <div class="area-entrada">
+                    <!-- Sugerencias rápidas (Chips) -->
+                    <div class="sugerencias-rapidas" id="quickSuggestions">
+                        <button type="button" class="chip">🥗 Plan de comidas alto en proteína</button>
+                        <button type="button" class="chip">🥑 Ideas de snacks saludables</button>
+                        <button type="button" class="chip">💧 ¿Cuánta agua debo tomar?</button>
+                    </div>
+
+                    <!-- Input y botón enviar -->
+                    <div class="entrada-mensaje">
+                        <textarea
+                            id="messageInput"
+                            rows="1"
+                            maxlength="1200"
+                            placeholder="Escribe tu mensaje..."
+                            aria-label="Escribe tu mensaje"
+                        ></textarea>
+
+                        <button id="sendButton" type="button" disabled>
+                            Enviar
+                        </button>
+                    </div>
+
+                    <p class="aviso">
+                        NutriFriend ofrece orientación general y no sustituye la consulta con un profesional de la salud.
+                    </p>
+                </div>
+            </footer>
+        </section>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Control de interfaz móvil y eventos de sugerencias -->
+    <script>
+        const botonMenu = document.getElementById("menuButton");
+        const barraLateral = document.getElementById("sidebar");
+
+        if (botonMenu && barraLateral) {
+            botonMenu.addEventListener("click", () => {
+                barraLateral.classList.toggle("barra-abierta");
+            });
+        }
+
+        // Click en tarjetas de sugerencias
+        document.querySelectorAll('.chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const input = document.getElementById('messageInput');
+                if (input) {
+                    input.value = chip.textContent.trim();
+                    input.dispatchEvent(new Event('input')); // Habilita el botón de enviar
+                    input.focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

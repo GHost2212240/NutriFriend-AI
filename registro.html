@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriFriend - Registro e Inicio de Sesión</title>
+    <link rel="stylesheet" href="registro.css">
+</head>
+<body>
+
+    <div class="conetenedor-auth">
+        <div class="tarjeta-auth">
+            
+            <div class="encabezado-auth">
+                <div class="logo-auth">
+                    <img src="assets/logosinfondo.jpg" alt="NutriFriend Logo">
+                </div>
+                <h2>Bienvenido a NutriFriend</h2>
+                <p>Tu asistente nutricional personalizado</p>
+            </div>
+
+            <div class="pestanas-auth">
+                <button id="btn-tab-login" class="tab-btn activo" onclick="mostrarFormulario('login')">Iniciar Sesión</button>
+                <button id="btn-tab-registro" class="tab-btn" onclick="mostrarFormulario('registro')">Registrarse</button>
+            </div>
+
+            <!-- FORMULARIO DE INICIO DE SESIÓN -->
+            <form id="form-login" class="formulario-auth activo">
+                <div class="grupo-campo">
+                    <label for="login-email">Correo Electrónico</label>
+                    <input type="email" id="login-email" placeholder="ejemplo@correo.com" required>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="boton-primario">Entrar</button>
+            </form>
+
+            <!-- FORMULARIO DE REGISTRO -->
+            <form id="form-registro" class="formulario-auth oculto">
+                <div class="grupo-campo">
+                    <label for="reg-nombre">Nombre de Usuario</label>
+                    <input type="text" id="reg-nombre" placeholder="Tu nombre" required>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="reg-email">Correo Electrónico</label>
+                    <input type="email" id="reg-email" placeholder="ejemplo@correo.com" required>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="reg-password">Contraseña</label>
+                    <input type="password" id="reg-password" placeholder="••••••••" required>
+                </div>
+
+                <!-- OPCIÓN DE ESTUDIANTE -->
+                <div class="grupo-campo grupo-checkbox">
+                    <label class="contenedor-checkbox" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="reg-es-estudiante" onchange="toggleCampoEstudiante(this)">
+                        <span>¿Eres estudiante?</span>
+                    </label>
+                </div>
+
+                <!-- CAMPO ADICIONAL PARA INSTITUCIÓN (Oculto por defecto) -->
+                <div class="grupo-campo oculto" id="campo-institucion">
+                    <label for="reg-institucion">Institución Educativa / Universidad</label>
+                    <input type="text" id="reg-institucion" placeholder="Ej. Universidad Tecnológica">
+                </div>
+
+                <!-- SELECCIÓN DE AVATARES -->
+                <div class="grupo-campo">
+                    <label>Selecciona tu Foto de Perfil</label>
+                    <div class="contenedor-avatares">
+                        <img src="assets/logosinfondo.jpg" class="opcion-avatar-registro activo" onclick="seleccionarAvatarRegistro(this)" alt="Avatar 1">
+                        <img src="assets/nutrifriend-logo.png" class="opcion-avatar-registro" onclick="seleccionarAvatarRegistro(this)" alt="Avatar 2">
+                        <img src="assets/avatars/Avatar1.jpeg" class="opcion-avatar-registro" onclick="seleccionarAvatarRegistro(this)" alt="Avatar 3">
+                        <img src="assets/avatars/avatar4.png" class="opcion-avatar-registro" onclick="seleccionarAvatarRegistro(this)" alt="Avatar 4">
+                        <img src="assets/avatars/avatar5.png" class="opcion-avatar-registro" onclick="seleccionarAvatarRegistro(this)" alt="Avatar 5">
+                    </div>
+                </div>
+
+                <button type="submit" class="boton-primario">Crear Cuenta</button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Script de interfaz local -->
+    <script>
+        let avatarSeleccionado = 'assets/logosinfondo.jpg';
+
+        function mostrarFormulario(tipo) {
+            const formLogin = document.getElementById('form-login');
+            const formRegistro = document.getElementById('form-registro');
+            const tabLogin = document.getElementById('btn-tab-login');
+            const tabRegistro = document.getElementById('btn-tab-registro');
+
+            if (tipo === 'login') {
+                formLogin.classList.remove('oculto');
+                formLogin.classList.add('activo');
+                formRegistro.classList.add('oculto');
+                formRegistro.classList.remove('activo');
+
+                tabLogin.classList.add('activo');
+                tabRegistro.classList.remove('activo');
+            } else {
+                formRegistro.classList.remove('oculto');
+                formRegistro.classList.add('activo');
+                formLogin.classList.add('oculto');
+                formLogin.classList.remove('activo');
+
+                tabRegistro.classList.add('activo');
+                tabLogin.classList.remove('activo');
+            }
+        }
+
+        function seleccionarAvatarRegistro(elemento) {
+            document.querySelectorAll('.opcion-avatar-registro').forEach(img => img.classList.remove('activo'));
+            elemento.classList.add('activo');
+            avatarSeleccionado = elemento.getAttribute('src');
+        }
+
+        function toggleCampoEstudiante(checkbox) {
+            const campoInst = document.getElementById('campo-institucion');
+            if (checkbox.checked) {
+                campoInst.classList.remove('oculto');
+            } else {
+                campoInst.classList.add('oculto');
+            }
+        }
+    </script>
+    
+    <!-- Lógica conectada al backend -->
+    <script src="registro.js"></script>
+</body>
+</html>
